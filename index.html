@@ -24,7 +24,13 @@
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--paper); color: var(--ink); font: 17px/1.6 "Bricolage Grotesque", system-ui, sans-serif; font-variation-settings: "opsz" 14; }
-  a { color: var(--petrol); }
+  a { color: var(--petrol); text-underline-offset: .2em; }
+  ::selection { background: var(--petrol); color: var(--on-petrol); }
+  input, textarea, select { caret-color: var(--petrol); accent-color: var(--petrol); }
+  h1, h2, h3, .lede { text-wrap: balance; }
+  html { scrollbar-color: var(--line) var(--paper); }
+  .log { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .ticket input:focus-visible, .ticket select:focus-visible, .ticket textarea:focus-visible, .ask input:focus-visible { border-color: var(--petrol); outline-offset: 0; }
   :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
   h1, h2, h3 { line-height: 1.05; font-variation-settings: "opsz" 96, "wdth" 75; font-weight: 800; letter-spacing: -.01em; }
@@ -40,21 +46,22 @@
   nav a:not(.me):hover { color: var(--ink); }
 
   /* buttons */
-  .btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 600; padding: 11px 20px; border-radius: 999px; border: 1.5px solid var(--ink); background: none; color: var(--ink); text-decoration: none; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 600; padding: 11px 20px; border-radius: 999px; border: 1.5px solid var(--ink); background: none; color: var(--ink); text-decoration: none; cursor: pointer; transition: transform .2s cubic-bezier(.2,.8,.2,1), background-color .2s; }
+  .btn:disabled { opacity: .5; cursor: progress; transform: none; }
   .btn.solid { background: var(--petrol); border-color: var(--petrol); color: var(--on-petrol); }
   .btn:hover { transform: translateY(-1px); }
 
   /* hero */
   .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 56px 0 24px; min-height: calc(100vh - 56px); }
   .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--soft); margin-bottom: 20px; }
-  .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 25%, transparent); }
-  .hero h1 { font-size: clamp(64px, 11vw, 148px); line-height: .86; margin-bottom: 24px; }
+  .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+  .hero h1 { font-size: clamp(60px, 9vw, 96px); line-height: .9; margin-bottom: 24px; }
   .hero p { font-size: 20px; color: var(--soft); max-width: 34ch; margin-bottom: 28px; }
   .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .updated { font-size: 14px; color: var(--soft); }
 
   /* virtual agent */
-  .agent { background: var(--card); border: 1.5px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--petrol); display: flex; flex-direction: column; height: 520px; overflow: hidden; }
+  .agent { background: var(--card); border: 1.5px solid var(--ink); border-radius: 22px; box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--ink) 35%, transparent), 0 2px 6px color-mix(in srgb, var(--ink) 12%, transparent); display: flex; flex-direction: column; height: 520px; overflow: hidden; }
   .agent header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
   .agent header .badge { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--petrol); color: var(--on-petrol); font-weight: 700; font-size: 14px; }
   .agent header b { display: block; font-size: 15px; }
@@ -142,7 +149,7 @@
   @media (max-width: 860px) {
     .hero, .panel, .request { grid-template-columns: 1fr; }
     .hero { min-height: 0; gap: 36px; }
-    .agent { height: 460px; box-shadow: 5px 5px 0 var(--petrol); }
+    .agent { height: 460px; }
     .skillgrid { grid-template-columns: 1fr; }
     nav a.opt { display: none; }
     .career .lbl { font-size: 12px; } .career .lbl.edu, .career .lbl.mid { display: none; }
