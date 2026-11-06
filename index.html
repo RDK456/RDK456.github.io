@@ -30,7 +30,7 @@
   h1, h2, h3, .lede { text-wrap: balance; }
   html { scrollbar-color: var(--line) var(--paper); }
   .log { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-  .ticket input:focus-visible, .ticket select:focus-visible, .ticket textarea:focus-visible, .ask input:focus-visible { border-color: var(--petrol); outline-offset: 0; }
+  .ask input:focus-visible { border-color: var(--petrol); outline-offset: 0; }
   :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
   h1, h2, h3 { line-height: 1.05; font-variation-settings: "opsz" 96, "wdth" 75; font-weight: 800; letter-spacing: -.01em; }
@@ -133,21 +133,13 @@
   .skillgrid ul { list-style: none; padding: 0; }
   .skillgrid li { padding: 7px 0; border-bottom: 1px solid var(--line); }
 
-  /* request form */
-  .request { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; padding-bottom: 96px; }
-  .request aside p { color: var(--soft); margin-bottom: 20px; }
-  .request aside a { display: block; margin-bottom: 8px; font-weight: 600; }
-  form.ticket { background: var(--card); border: 1.5px solid var(--ink); border-radius: 22px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .ticket label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
-  .ticket .full { grid-column: 1 / -1; }
-  .ticket input, .ticket select, .ticket textarea { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; }
-  .ticket .foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .ticket .result { font-size: 15px; color: var(--soft); }
-  .ticket .result.ok { color: var(--petrol); font-weight: 600; }
+  /* contact */
+  .request { padding-bottom: 96px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
   footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--soft); font-size: 14px; }
 
   @media (max-width: 860px) {
-    .hero, .panel, .request { grid-template-columns: 1fr; }
+    .hero, .panel { grid-template-columns: 1fr; }
     .hero { min-height: 0; gap: 36px; }
     .agent { height: 460px; }
     .skillgrid { grid-template-columns: 1fr; }
@@ -155,7 +147,6 @@
     .career .lbl { font-size: 12px; } .career .lbl.edu, .career .lbl.mid { display: none; }
   }
   @media (max-width: 560px) {
-    form.ticket { grid-template-columns: 1fr; padding: 20px; }
     .proj summary { grid-template-columns: 1fr 32px; }
     .proj summary .plat { display: none; }
     .proj .body { grid-template-columns: 1fr; }
@@ -184,7 +175,6 @@
       <p>I automate IT service management on ServiceNow with GenAI, and build native Windows and Android tools on the side.</p>
       <div class="actions">
         <a class="btn solid" href="Dhanush-Kumar-Resume.pdf" download>Download resume</a>
-        <a class="btn" href="#contact">Open a request</a>
         <span class="updated" id="cv-date"></span>
       </div>
     </div>
@@ -386,32 +376,14 @@
   </section>
 
   <section id="contact" class="request">
-    <aside>
-      <h2>Open a request</h2>
-      <p>Job opportunity, collaboration or a question: log it here and it lands in my inbox. I speak English, Tamil, Telugu and Kannada.</p>
-      <a href="mailto:dhanushr2000@gmail.com">dhanushr2000@gmail.com</a>
-      <a href="https://www.linkedin.com/in/dhanush-kumar-3b218019a/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/RDK456" target="_blank" rel="noopener">GitHub</a>
-    </aside>
-    <!-- ponytail: FormSubmit.co relays to email, no backend; swap for Formspree if you need a dashboard -->
-    <form class="ticket" id="ticket" action="https://formsubmit.co/dhanushr2000@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New request from rdk456.github.io">
-      <input type="hidden" name="_next" value="https://rdk456.github.io/?sent=1#contact">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
-      <label>Email<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
-      <label class="full">Request type
-        <select name="type"><option>Job opportunity</option><option>Project collaboration</option><option>Question</option><option>Something else</option></select>
-      </label>
-      <label class="full">Details<textarea name="message" required rows="5" maxlength="5000"></textarea></label>
-      <div class="foot">
-        <button class="btn solid" type="submit">Submit request</button>
-        <span class="result" id="result" aria-live="polite"></span>
-      </div>
-    </form>
-  </section>
-</main>
+    <h2>Contact</h2>
+    <p class="lede">Job opportunity, collaboration or a question: email is quickest. I speak English, Tamil, Telugu and Kannada.</p>
+    <div class="links">
+      <a class="btn solid" href="mailto:dhanushr2000@gmail.com">dhanushr2000@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/dhanush-kumar-3b218019a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/RDK456" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section></main>
 
 <footer><div class="wrap">© 2026 R Dhanush Kumar</div></footer>
 
@@ -440,7 +412,7 @@ const intents = [
   { k: ['resume', 'cv', 'download', 'pdf'], chip: 'Get the resume',
     a: `Here you go: <a href="Dhanush-Kumar-Resume.pdf" download>download the resume (PDF)</a>.` },
   { k: ['contact', 'hire', 'email', 'reach', 'talk', 'available', 'open'], chip: 'How do I reach you?',
-    a: `The quickest way is to ${go('contact')}open a request</a>, which goes straight to my inbox. You can also email <a href="mailto:dhanushr2000@gmail.com">dhanushr2000@gmail.com</a>.` },
+    a: `The quickest way is email: <a href="mailto:dhanushr2000@gmail.com">dhanushr2000@gmail.com</a>. ${go('contact')}More links</a>.` },
   { k: ['hi', 'hello', 'hey'], a: `Hi! Ask me anything about Dhanush's work, or pick a suggestion below.` },
 ];
 const fallback = `I can answer questions about Dhanush's experience, AI work, projects, skills, certifications and how to reach him. Try one of the suggestions below.`;
@@ -508,25 +480,6 @@ document.getElementById('filters').onclick = e => {
   const f = e.target.dataset.f; if (!f) return;
   document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b === e.target));
   document.querySelectorAll('.proj').forEach(p => p.hidden = f !== 'all' && !p.dataset.p.includes(f));
-};
-
-/* ---------- request form ---------- */
-const form = document.getElementById('ticket'), result = document.getElementById('result');
-if (location.search.includes('sent=1')) { result.textContent = 'Request submitted. I\'ll reply by email.'; result.className = 'result ok'; }
-form.onsubmit = async e => {
-  e.preventDefault();
-  if (form._honey.value) return;
-  const btn = form.querySelector('button'); btn.disabled = true; result.className = 'result'; result.textContent = 'Submitting…';
-  try {
-    const r = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-    const j = await r.json();
-    if (!r.ok || String(j.success) !== 'true') throw new Error(j.message);
-    const id = 'REQ' + String(Date.now()).slice(-7);
-    result.className = 'result ok'; result.textContent = `${id} submitted. I'll reply to ${form.email.value}.`;
-    form.reset();
-  } catch {
-    result.textContent = 'The request didn\'t go through. Check your connection and try again, or email dhanushr2000@gmail.com.';
-  } finally { btn.disabled = false; }
 };
 
 /* ---------- resume date, from the last commit that touched the PDF ---------- */
