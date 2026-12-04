@@ -10,16 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #edf0ea; --card: #f8faf6; --line: #c9d1c6;
-    --ink: #16262b; --soft: #4f6166; --petrol: #0e6b63; --amber: #c98a06;
-    --on-petrol: #f8faf6;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper: #0f1a1d; --card: #15252a; --line: #26393e;
-      --ink: #e3ebe6; --soft: #93a7a4; --petrol: #3fb8a8; --amber: #f2b53a;
-      --on-petrol: #0f1a1d;
-    }
+    color-scheme: dark;
+    --paper: #131313; --card: #1d1d1d; --line: #343434;
+    --ink: #ededed; --soft: #a6a6a6; --petrol: #ffb02e; --amber: #7fb0ff;
+    --on-petrol: #131313;
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
@@ -52,14 +46,18 @@
   .btn:hover { transform: translateY(-1px); }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 56px 0 24px; min-height: calc(100vh - 56px); }
-  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--soft); margin-bottom: 20px; }
+  .hero { position: relative; min-height: calc(100svh - 56px); display: flex; flex-direction: column; padding-bottom: 32px; }
+  #cube { display: block; width: calc(100% + 40px); margin: 0 -20px; flex: 1; min-height: 380px; touch-action: pan-y; cursor: grab; }
+  #cube:active { cursor: grabbing; }
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--soft); margin-bottom: 12px; }
   .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
-  .hero h1 { font-size: clamp(60px, 9vw, 96px); line-height: .9; margin-bottom: 24px; }
-  .hero p { font-size: 20px; color: var(--soft); max-width: 34ch; margin-bottom: 28px; }
-  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero h1 { font-size: clamp(44px, 7vw, 96px); line-height: .9; }
+  .intro p { font-size: 19px; color: var(--soft); max-width: 44ch; margin-bottom: 20px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .updated { font-size: 14px; color: var(--soft); }
-
+  .ask-me { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+  h2 { font-size: clamp(40px, 7vw, 88px); }
   /* virtual agent */
   .agent { background: var(--card); border: 1.5px solid var(--ink); border-radius: 22px; box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--ink) 35%, transparent), 0 2px 6px color-mix(in srgb, var(--ink) 12%, transparent); display: flex; flex-direction: column; height: 520px; overflow: hidden; }
   .agent header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
@@ -134,25 +132,38 @@
   .skillgrid li { padding: 7px 0; border-bottom: 1px solid var(--line); }
 
   /* 3d */
-  #cloud { display: block; width: 100%; height: min(60vh, 460px); touch-action: pan-y; cursor: grab; margin-bottom: 16px; }
-  #cloud:active { cursor: grabbing; }
   .agent { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
-
+  #bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; align-items: start; }
+  #bento .proj { grid-column: span 2; border: 0; background: var(--card); border-radius: 20px; padding: 0 20px; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s cubic-bezier(.2,.8,.2,1), background-color .2s; }
+  #bento .proj:nth-child(-n+2) { grid-column: span 3; }
+  #bento .proj:nth-child(-n+2) summary { min-height: 260px; }
+  #bento .proj:hover { background: color-mix(in srgb, var(--card) 85%, var(--petrol)); }
+  #bento .proj[open] { grid-column: 1 / -1; transform: none; }
+  #bento .proj[hidden] { display: none; }
+  #bento summary { grid-template-columns: 1fr 32px; grid-template-rows: 1fr auto; align-content: space-between; min-height: 210px; padding: 24px 0; }
+  #bento summary > div:first-child { grid-column: 1 / -1; align-self: start; }
+  #bento summary h3 { font-size: clamp(26px, 3vw, 40px); }
+  #bento .plat { align-self: end; }
+  #bento .plus { align-self: end; grid-column: 2; }
+  @supports (animation-timeline: view()) {
+    section h2, .panel, .skillgrid > div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+  @keyframes rise { from { opacity: .15; transform: perspective(800px) translateY(40px) rotateX(18deg); } }
   /* contact */
   .request { padding-bottom: 96px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; }
   footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--soft); font-size: 14px; }
 
   @media (max-width: 860px) {
-    .hero, .panel { grid-template-columns: 1fr; }
-    .hero { min-height: 0; gap: 36px; }
+    .intro, .ask-me, .panel { grid-template-columns: 1fr; gap: 24px; }
+    #bento .proj, #bento .proj:nth-child(-n+2) { grid-column: span 3; }
     .agent { height: 460px; }
     .skillgrid { grid-template-columns: 1fr; }
     nav a.opt { display: none; }
     .career .lbl { font-size: 12px; } .career .lbl.edu, .career .lbl.mid { display: none; }
   }
   @media (max-width: 560px) {
-    .proj summary { grid-template-columns: 1fr 32px; }
+    #bento .proj, #bento .proj:nth-child(-n+2) { grid-column: 1 / -1; }
     .proj summary .plat { display: none; }
     .proj .body { grid-template-columns: 1fr; }
   }
@@ -174,16 +185,28 @@
 
 <main class="wrap" id="top">
   <header class="hero">
-    <div>
-      <div class="status">Software Engineer at CGI, Bangalore</div>
-      <h1>R Dhanush<br>Kumar</h1>
-      <p>I automate IT service management on ServiceNow with GenAI, and build native Windows and Android tools on the side.</p>
-      <div class="actions">
-        <a class="btn solid" href="Dhanush-Kumar-Resume.pdf" download>Download resume</a>
-        <span class="updated" id="cv-date"></span>
+    <canvas id="cube" role="img" aria-label="A glass cube turning in front of the words: I build virtual agents. Drag to spin it."></canvas>
+    <div class="intro">
+      <div>
+        <div class="status">Software Engineer at CGI, Bangalore</div>
+        <h1>R Dhanush Kumar</h1>
+      </div>
+      <div>
+        <p>I automate IT service management on ServiceNow with GenAI, and build native Windows and Android tools on the side.</p>
+        <div class="actions">
+          <a class="btn solid" href="Dhanush-Kumar-Resume.pdf" download>Download resume</a>
+          <a class="btn" href="#projects">See projects</a>
+          <span class="updated" id="cv-date"></span>
+        </div>
       </div>
     </div>
+  </header>
 
+  <section id="agent" class="ask-me">
+    <div>
+      <h2>Ask my agent</h2>
+      <p class="lede">I build virtual agents at work, so this page has one. It answers from my CV.</p>
+    </div>
     <div class="agent" aria-label="Ask about Dhanush">
       <header>
         <span class="badge" aria-hidden="true">DK</span>
@@ -196,13 +219,6 @@
         <button class="btn solid" type="submit">Ask</button>
       </form>
     </div>
-  </header>
-
-  <section id="router">
-    <h2>Route the queue</h2>
-    <p class="lede">A toy version of my day job: sorting tickets into the right queue. Drag to spin it in 3D. This is an illustration, not live data.</p>
-    <canvas id="cloud" role="img" aria-label="3D cloud of 180 tickets. Use the button to sort them into Incident, Request and Knowledge queues."></canvas>
-    <div class="links"><button class="btn solid" id="route" type="button" aria-pressed="false">Route tickets</button></div>
   </section>
 
   <section id="experience">
@@ -325,6 +341,7 @@
       <button aria-pressed="false" data-f="web">Web</button>
     </div>
 
+    <div id="bento">
     <details class="proj" data-p="android windows">
       <summary><div><h3>Open Download Manager</h3><p>Free, open source: HTTP, FTP, torrents, YouTube and streams in one queue, no ads.</p></div><div class="plat"><span>Android</span><span>Windows</span></div><span class="plus" aria-hidden="true">+</span></summary>
       <div class="body">
@@ -415,6 +432,7 @@
         <a class="btn" href="https://github.com/RDK456/bookmark" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </details>
+    </div>
   </section>
 
   <section id="skills">
@@ -545,61 +563,115 @@ if (!still && matchMedia('(pointer: fine)').matches) {
   agent.onpointerleave = () => { agent.style.removeProperty('--rx'); agent.style.removeProperty('--ry'); };
 }
 
-/* ---------- 3d: ticket router, hand-rolled projection (no library) ---------- */
-const cv = document.getElementById('cloud'), cx = cv.getContext('2d'), route = document.getElementById('route');
-const queues = ['Incident', 'Request', 'Knowledge'];
-const rnd = () => Math.random() * 2 - 1;
-const dots = Array.from({ length: 180 }, (_, i) => {
-  const q = i % 3, mixed = [rnd() * 1.4, rnd(), rnd()];
-  return { q, mixed, sorted: [(q - 1) * 1.1 + rnd() * .3, rnd() * .55, rnd() * .35], p: [...mixed] };
-});
-let yaw = .5, pitch = .2, dragging = null, seen = false, frame = 0;
+/* ---------- 3d: glass cube refracting the headline, raw WebGL ---------- */
+const cv = document.getElementById('cube');
+const gl = cv.getContext('webgl', { antialias: false });
+const art = document.createElement('canvas');
+const words = ['I build', 'virtual', 'agents'];
+function paint(target) {
+  const w = target.width, h = target.height, g = target.getContext('2d');
+  const font = s => `800 ${s}px "Bricolage Grotesque", system-ui`;
+  g.fillStyle = '#131313'; g.fillRect(0, 0, w, h);
+  g.font = font(100);
+  const size = Math.min(h * .27, w * .9 / Math.max(...words.map(s => g.measureText(s).width)) * 100);
+  g.font = font(size); g.fillStyle = '#ededed'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  words.forEach((s, i) => g.fillText(s, w / 2, h / 2 + (i - 1) * size * .98));
+}
+
+const frag = `
+precision highp float;
+uniform vec2 res; uniform mat3 rot; uniform float half_; uniform sampler2D tex;
+float box(vec3 p){ vec3 q = abs(p) - half_ + .09; return length(max(q,0.)) + min(max(q.x,max(q.y,q.z)),0.) - .09; }
+vec3 normal(vec3 p){ vec2 e = vec2(.002,0.); return normalize(vec3(box(p+e.xyy)-box(p-e.xyy), box(p+e.yxy)-box(p-e.yxy), box(p+e.yyx)-box(p-e.yyx))); }
+vec3 behind(vec3 o, vec3 d){
+  float s = (-1.5 - o.z) / min(d.z, -.05);
+  vec2 p = (o + d*s).xy / 5.5;
+  return texture2D(tex, vec2(p.x * res.y / res.x + .5, p.y + .5)).rgb;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - .5*res) / res.y;
+  vec3 ro = vec3(0.,0.,4.), rd = normalize(vec3(uv,-1.));
+  vec3 o = rot*ro, d = rot*rd;   // march in the cube's own space
+  float s = 0.; bool hit = false;
+  for(int i=0;i<64;i++){ float h = box(o + d*s); if(h<.001){hit=true;break;} s += h; if(s>8.) break; }
+  if(!hit){ gl_FragColor = vec4(behind(ro,rd),1.); return; }
+  vec3 p = o + d*s, n = normal(p), col = vec3(0.);
+  for(int c=0;c<3;c++){                       // one ior per channel gives the colour fringes
+    float ior = 1.22 + float(c)*.014;
+    vec3 r = refract(d, n, 1./ior), q = p + r*.02;
+    for(int i=0;i<40;i++){ float h = -box(q); if(h<.001) break; q += r*h; }
+    vec3 m = -normal(q), out_ = refract(r, m, ior);
+    if(dot(out_,out_)<.01) out_ = reflect(r, m);
+    vec3 w = out_ * rot, from = q * rot;      // back to world space
+    col[c] = behind(from, w)[c];
+  }
+  float fres = pow(1. - max(dot(-d,n),0.), 3.);
+  vec3 refl = reflect(d,n) * rot;
+  float light = pow(max(dot(refl, normalize(vec3(-.5,.7,.5))),0.), 12.) + .6*pow(max(dot(refl, normalize(vec3(.8,-.2,.4))),0.), 20.);
+  float edge = smoothstep(.25,.0, abs(dot(-d,n)));
+  gl_FragColor = vec4(col + .025 + fres*.25 + light*.5 + edge*.15, 1.);
+}`;
+
+let ax = .5, ay = .6, vx = .004, vy = .007, drag = null, seen = true, frame = 0, U = {};
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 1.5);
+  cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d;
+  if (!gl) { paint(cv); return; }
+  art.width = cv.width; art.height = cv.height; paint(art);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, art);
+  gl.uniform2f(U.res, cv.width, cv.height);
+  gl.uniform1f(U.half_, Math.min(.82, cv.width / cv.height * 1.1));
+  tick();
+}
 function draw() {
   frame = 0;
-  const w = cv.clientWidth, h = cv.clientHeight, d = devicePixelRatio || 1;
-  if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-  cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, w, h);
-  const css = getComputedStyle(cv), colors = ['--petrol', '--amber', '--ink'].map(v => css.getPropertyValue(v));
-  const sorted = route.getAttribute('aria-pressed') === 'true', scale = Math.min(w / 3.6, h / 2.6);
-  // sorted view eases back to face-on so the three queues stay readable
-  if (!dragging) { if (sorted) { yaw += (Math.round(yaw / (2 * Math.PI)) * 2 * Math.PI - yaw) * .06; pitch += (.1 - pitch) * .06; } else if (!still) yaw += .003; }
-  const project = ([x, y, z]) => {
-    const x1 = x * Math.cos(yaw) + z * Math.sin(yaw), z1 = z * Math.cos(yaw) - x * Math.sin(yaw);
-    const y1 = y * Math.cos(pitch) - z1 * Math.sin(pitch), z2 = z1 * Math.cos(pitch) + y * Math.sin(pitch);
-    const k = 4 / (4 + z2);
-    return [w / 2 + x1 * k * scale, h / 2 + y1 * k * scale, k];
-  };
-  dots.map(t => {
-    const goal = sorted ? t.sorted : t.mixed;
-    t.p = t.p.map((v, i) => still ? goal[i] : v + (goal[i] - v) * .07);
-    return [project(t.p), t.q];
-  }).sort((a, b) => a[0][2] - b[0][2]).forEach(([[x, y, k], q]) => {
-    cx.globalAlpha = Math.min(1, k * k * .75); cx.fillStyle = colors[q];
-    cx.fillRect(x - 6 * k, y - 4 * k, 12 * k, 8 * k);
-  });
-  if (sorted) {
-    cx.globalAlpha = 1; cx.textAlign = 'center'; cx.font = '600 15px "Bricolage Grotesque", system-ui';
-    queues.forEach((name, i) => { const [x, y] = project([(i - 1) * 1.1, .9, 0]); cx.fillStyle = colors[i]; cx.fillText(name, x, y); });
-  }
+  if (!drag && !still) { ay += vy; ax += vx; vy += (.007 - vy) * .02; vx += (.004 - vx) * .02; }
+  const a = Math.cos(ax), b = Math.sin(ax), c = Math.cos(ay), e = Math.sin(ay);
+  gl.uniformMatrix3fv(U.rot, false, [c, 0, -e, e * b, a, c * b, e * a, -b, c * a]);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
   if (seen && !still) tick();
 }
-function tick() { frame = frame || requestAnimationFrame(draw); }
-new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) tick(); }).observe(cv);
-addEventListener('resize', tick);
-route.onclick = () => {
-  const on = route.getAttribute('aria-pressed') !== 'true';
-  route.setAttribute('aria-pressed', on); route.textContent = on ? 'Mix them up' : 'Route tickets';
-  tick();
-};
-cv.onpointerdown = e => { dragging = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); };
+function tick() { if (gl) frame = frame || requestAnimationFrame(draw); }
+function start() {
+  if (gl) {
+    const pr = gl.createProgram();
+    [[gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }'], [gl.FRAGMENT_SHADER, frag]].forEach(([type, src]) => {
+      const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(sh));
+      gl.attachShader(pr, sh);
+    });
+    gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    ['res', 'rot', 'half_'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  }
+  size();
+  addEventListener('resize', size);
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) tick(); }).observe(cv);
+}
+cv.onpointerdown = e => { drag = [e.clientX, e.clientY]; vx = vy = 0; cv.setPointerCapture(e.pointerId); };
 cv.onpointermove = e => {
-  if (!dragging) return;
-  yaw += (e.clientX - dragging[0]) * .008;
-  pitch = Math.max(-1, Math.min(1, pitch + (e.clientY - dragging[1]) * .008));
-  dragging = [e.clientX, e.clientY]; tick();
+  if (!drag) return;
+  vy = (e.clientX - drag[0]) * .008; vx = (e.clientY - drag[1]) * .008;
+  ay += vy; ax += vx; drag = [e.clientX, e.clientY]; tick();
 };
-cv.onpointerup = cv.onpointercancel = () => { dragging = null; };
-
+cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+document.fonts.load('800 100px "Bricolage Grotesque"').finally(start);
+/* ---------- 3d: project cards tilt ---------- */
+if (!still && matchMedia('(pointer: fine)').matches) document.querySelectorAll('.proj').forEach(p => {
+  p.onpointermove = e => {
+    const r = p.getBoundingClientRect();
+    p.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg');
+    p.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 8 + 'deg');
+  };
+  p.onpointerleave = () => { p.style.removeProperty('--rx'); p.style.removeProperty('--ry'); };
+});
 /* ---------- resume date, from the last commit that touched the PDF ---------- */
 fetch('https://api.github.com/repos/RDK456/RDK456.github.io/commits?path=Dhanush-Kumar-Resume.pdf&per_page=1')
   .then(r => r.json())
