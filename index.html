@@ -133,6 +133,11 @@
   .skillgrid ul { list-style: none; padding: 0; }
   .skillgrid li { padding: 7px 0; border-bottom: 1px solid var(--line); }
 
+  /* 3d */
+  #cloud { display: block; width: 100%; height: min(60vh, 460px); touch-action: pan-y; cursor: grab; margin-bottom: 16px; }
+  #cloud:active { cursor: grabbing; }
+  .agent { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+
   /* contact */
   .request { padding-bottom: 96px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -192,6 +197,13 @@
       </form>
     </div>
   </header>
+
+  <section id="router">
+    <h2>Route the queue</h2>
+    <p class="lede">A toy version of my day job: sorting tickets into the right queue. Drag to spin it in 3D. This is an illustration, not live data.</p>
+    <canvas id="cloud" role="img" aria-label="3D cloud of 180 tickets. Use the button to sort them into Incident, Request and Knowledge queues."></canvas>
+    <div class="links"><button class="btn solid" id="route" type="button" aria-pressed="false">Route tickets</button></div>
+  </section>
 
   <section id="experience">
     <h2>Experience</h2>
@@ -305,7 +317,7 @@
 
   <section id="projects">
     <h2>Projects</h2>
-    <p class="lede">Tools I build outside work. Open one for details.</p>
+    <p class="lede">Tools I build outside work. Open one for details, or <a href="https://rdk456.github.io/projects/">see every release in the showcase</a>.</p>
     <div class="filters" id="filters">
       <button aria-pressed="true" data-f="all">All</button>
       <button aria-pressed="false" data-f="windows">Windows</button>
@@ -314,13 +326,13 @@
     </div>
 
     <details class="proj" data-p="android windows">
-      <summary><div><h3>1 Download Manager</h3><p>Links, YouTube, torrents and free media libraries in one download queue.</p></div><div class="plat"><span>Android</span><span>Windows</span></div><span class="plus" aria-hidden="true">+</span></summary>
+      <summary><div><h3>Open Download Manager</h3><p>Free, open source: HTTP, FTP, torrents, YouTube and streams in one queue, no ads.</p></div><div class="plat"><span>Android</span><span>Windows</span></div><span class="plus" aria-hidden="true">+</span></summary>
       <div class="body">
         <div>
           <ul><li>Segmented HTTP downloads with pause, resume, retry and speed limit</li><li>YouTube videos, playlists and channels, or audio as M4A, MP3, Opus or WAV</li><li>Magnet links and .torrent files with file selection</li><li>Internet Archive browser and Chrome / Firefox extensions</li></ul>
           <div class="stack">Kotlin</div>
         </div>
-        <a class="btn" href="https://github.com/RDK456/1-download-manager" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn" href="https://github.com/RDK456/open-download-manager" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </details>
 
@@ -336,13 +348,53 @@
     </details>
 
     <details class="proj" data-p="windows">
-      <summary><div><h3>ThermalScope</h3><p>Portable hardware monitor with a built-in DirectX FPS readout.</p></div><div class="plat"><span>Windows</span></div><span class="plus" aria-hidden="true">+</span></summary>
+      <summary><div><h3>ThermalScope</h3><p>CPU and GPU monitor plus a frame pacer, in one self-contained app.</p></div><div class="plat"><span>Windows</span></div><span class="plus" aria-hidden="true">+</span></summary>
       <div class="body">
         <div>
-          <ul><li>Live CPU and GPU load, temperatures, clocks and power</li><li>Every detected sensor listed, including unavailable readings</li><li>FPS monitoring for DirectX 11/12 games</li></ul>
+          <ul><li>Live CPU and GPU load, temperatures, clocks and power</li><li>Frame pacer with evenly spaced frames and a live frame-time graph</li><li>Per-game memory, hotkeys, tray icon and in-game overlay</li></ul>
           <div class="stack">C#, .NET 8, LibreHardwareMonitor</div>
         </div>
         <a class="btn" href="https://github.com/RDK456/ThermalScope" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </details>
+
+    <details class="proj" data-p="android windows">
+      <summary><div><h3>Open Dock</h3><p>Turn a spare phone into a control panel for your PC.</p></div><div class="plat"><span>Android</span><span>Windows</span></div><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <div><ul><li>Media keys, hotkeys, app launchers and live widgets</li><li>Voice commands, touchpad and webcam over Wi-Fi or USB</li><li>No account, nothing leaves your network</li></ul></div>
+        <a class="btn" href="https://github.com/RDK456/open-dock" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </details>
+
+    <details class="proj" data-p="android windows">
+      <summary><div><h3>openCam</h3><p>Use an Android phone as a webcam for any Windows app.</p></div><div class="plat"><span>Android</span><span>Windows</span></div><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <div><ul><li>USB or Wi-Fi, with no resolution cap and no watermark</li><li>Matching camera controls on both sides, kept in sync</li></ul></div>
+        <a class="btn" href="https://github.com/RDK456/openCam" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </details>
+
+    <details class="proj" data-p="windows">
+      <summary><div><h3>Lighten</h3><p>A Windows disk cleaner that frees C: drive space safely.</p></div><div class="plat"><span>Windows</span></div><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <div><ul><li>Finds junk, big files, duplicates and forgotten apps</li><li>Cleans, or moves folders to another drive with a junction</li></ul></div>
+        <a class="btn" href="https://github.com/RDK456/leaveCalone" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </details>
+
+    <details class="proj" data-p="android">
+      <summary><div><h3>Forget-it</h3><p>Offline tracker for subscriptions, EMIs, bills and household stock.</p></div><div class="plat"><span>Android</span></div><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <div><ul><li>Reminders with snooze, weekly summary and home-screen widget</li><li>Optional SMS and Gmail detection, no account needed</li></ul></div>
+        <a class="btn" href="https://github.com/RDK456/forget-it" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </details>
+
+    <details class="proj" data-p="windows">
+      <summary><div><h3>Galary</h3><p>A fast Windows media gallery with delta auto-updates.</p></div><div class="plat"><span>Windows</span></div><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <div></div>
+        <a class="btn" href="https://github.com/RDK456/Galary" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </details>
 
@@ -402,7 +454,7 @@ const intents = [
   { k: ['migrat', 'bell', 'integration', 'rest', 'rpa'], chip: 'Tell me about the migration',
     a: `For Bell I led the Digitek to ServiceNow migration architecture for 100% of legacy users, at 95%+ functional parity. REST integrations cut manual data entry by ~60%, and RPA removed over half the manual touchpoints.` },
   { k: ['project', 'build', 'side', 'github', 'app', 'android', 'windows'], chip: 'Show me side projects',
-    a: `Outside work I build native tools:<ul><li><b>1 Download Manager</b>: links, YouTube and torrents in one queue</li><li><b>AppDash</b>: see and clean up every app on PC or phone</li><li><b>ThermalScope</b>: hardware monitor with an FPS readout</li></ul>${go('projects')}Browse all projects</a>.` },
+    a: `Outside work I build native tools:<ul><li><b>Open Download Manager</b>: links, YouTube and torrents in one queue</li><li><b>Open Dock</b>: a spare phone as a PC control panel</li><li><b>AppDash</b>: see and clean up every app on PC or phone</li><li><b>ThermalScope</b>: hardware monitor with an FPS readout</li></ul>${go('projects')}Browse all projects</a>.` },
   { k: ['skill', 'stack', 'tech', 'language', 'know', 'tool'], chip: 'What is your stack?',
     a: `ServiceNow (Now Assist, Virtual Agent, Flow Designer, UI Builder, Predictive Intelligence), JavaScript, C++, Kotlin, C#/.NET, BMC and Git. ${go('skills')}Full list</a>.` },
   { k: ['cert', 'csa', 'cad', 'qualif'], chip: 'Certifications?',
@@ -481,6 +533,72 @@ document.getElementById('filters').onclick = e => {
   document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b === e.target));
   document.querySelectorAll('.proj').forEach(p => p.hidden = f !== 'all' && !p.dataset.p.includes(f));
 };
+
+/* ---------- 3d: tilt the agent toward the mouse ---------- */
+const agent = document.querySelector('.agent');
+if (!still && matchMedia('(pointer: fine)').matches) {
+  agent.onpointermove = e => {
+    const r = agent.getBoundingClientRect();
+    agent.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 6 + 'deg');
+    agent.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 6 + 'deg');
+  };
+  agent.onpointerleave = () => { agent.style.removeProperty('--rx'); agent.style.removeProperty('--ry'); };
+}
+
+/* ---------- 3d: ticket router, hand-rolled projection (no library) ---------- */
+const cv = document.getElementById('cloud'), cx = cv.getContext('2d'), route = document.getElementById('route');
+const queues = ['Incident', 'Request', 'Knowledge'];
+const rnd = () => Math.random() * 2 - 1;
+const dots = Array.from({ length: 180 }, (_, i) => {
+  const q = i % 3, mixed = [rnd() * 1.4, rnd(), rnd()];
+  return { q, mixed, sorted: [(q - 1) * 1.1 + rnd() * .3, rnd() * .55, rnd() * .35], p: [...mixed] };
+});
+let yaw = .5, pitch = .2, dragging = null, seen = false, frame = 0;
+function draw() {
+  frame = 0;
+  const w = cv.clientWidth, h = cv.clientHeight, d = devicePixelRatio || 1;
+  if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, w, h);
+  const css = getComputedStyle(cv), colors = ['--petrol', '--amber', '--ink'].map(v => css.getPropertyValue(v));
+  const sorted = route.getAttribute('aria-pressed') === 'true', scale = Math.min(w / 3.6, h / 2.6);
+  // sorted view eases back to face-on so the three queues stay readable
+  if (!dragging) { if (sorted) { yaw += (Math.round(yaw / (2 * Math.PI)) * 2 * Math.PI - yaw) * .06; pitch += (.1 - pitch) * .06; } else if (!still) yaw += .003; }
+  const project = ([x, y, z]) => {
+    const x1 = x * Math.cos(yaw) + z * Math.sin(yaw), z1 = z * Math.cos(yaw) - x * Math.sin(yaw);
+    const y1 = y * Math.cos(pitch) - z1 * Math.sin(pitch), z2 = z1 * Math.cos(pitch) + y * Math.sin(pitch);
+    const k = 4 / (4 + z2);
+    return [w / 2 + x1 * k * scale, h / 2 + y1 * k * scale, k];
+  };
+  dots.map(t => {
+    const goal = sorted ? t.sorted : t.mixed;
+    t.p = t.p.map((v, i) => still ? goal[i] : v + (goal[i] - v) * .07);
+    return [project(t.p), t.q];
+  }).sort((a, b) => a[0][2] - b[0][2]).forEach(([[x, y, k], q]) => {
+    cx.globalAlpha = Math.min(1, k * k * .75); cx.fillStyle = colors[q];
+    cx.fillRect(x - 6 * k, y - 4 * k, 12 * k, 8 * k);
+  });
+  if (sorted) {
+    cx.globalAlpha = 1; cx.textAlign = 'center'; cx.font = '600 15px "Bricolage Grotesque", system-ui';
+    queues.forEach((name, i) => { const [x, y] = project([(i - 1) * 1.1, .9, 0]); cx.fillStyle = colors[i]; cx.fillText(name, x, y); });
+  }
+  if (seen && !still) tick();
+}
+function tick() { frame = frame || requestAnimationFrame(draw); }
+new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) tick(); }).observe(cv);
+addEventListener('resize', tick);
+route.onclick = () => {
+  const on = route.getAttribute('aria-pressed') !== 'true';
+  route.setAttribute('aria-pressed', on); route.textContent = on ? 'Mix them up' : 'Route tickets';
+  tick();
+};
+cv.onpointerdown = e => { dragging = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = e => {
+  if (!dragging) return;
+  yaw += (e.clientX - dragging[0]) * .008;
+  pitch = Math.max(-1, Math.min(1, pitch + (e.clientY - dragging[1]) * .008));
+  dragging = [e.clientX, e.clientY]; tick();
+};
+cv.onpointerup = cv.onpointercancel = () => { dragging = null; };
 
 /* ---------- resume date, from the last commit that touched the PDF ---------- */
 fetch('https://api.github.com/repos/RDK456/RDK456.github.io/commits?path=Dhanush-Kumar-Resume.pdf&per_page=1')
